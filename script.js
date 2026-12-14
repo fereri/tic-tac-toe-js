@@ -1,10 +1,31 @@
-let gameBoard = new Array(9).fill("_");
-console.log(gameBoard[8]);
+function gameBoard() {
 
-function displayBoard(array) {
-    console.log(`        ${gameBoard[0]} | ${gameBoard[1]} | ${gameBoard[2]}\n
-        ${gameBoard[3]} | ${gameBoard[4]} | ${gameBoard[5]}\n
-        ${gameBoard[6]} | ${gameBoard[7]} | ${gameBoard[8]}\n`)
+    const board = [];
+    const rows = 3;
+    const column = 3;
+
+    for (let i = 0; i < rows; i++) {
+        board[i] = [];
+        for(let j = 0; j < column; j++) {
+            board[i].push(" ");
+        }
+    }
+
+    function addMarker(array1, array2, marker) {
+        board[array1][array2] = marker;
+    }
+
+    return {board, addMarker}
+    
 }
 
-displayBoard(gameBoard);
+function createPlayer(name, marker) {
+    return {name, marker};
+}
+
+const david = createPlayer("David", "x");
+
+const controlFlow = (() => {
+    const game = gameBoard();
+    console.log(game.board);
+})();
