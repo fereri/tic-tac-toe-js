@@ -1,3 +1,5 @@
+const game = gameBoard();
+
 function gameBoard() {
 
     const board = [];
@@ -8,7 +10,7 @@ function gameBoard() {
     for (let i = 0; i < rows; i++) {
         board[i] = [];
         for(let j = 0; j < column; j++) {
-            board[i].push(" ");
+            board[i].push("x");
         }
     }
 
@@ -60,25 +62,42 @@ function createPlayer(name, marker) {
     return {name, marker};
 }
 
-const controlFlow = (() => {
-    const david = createPlayer("David", "x");
-    const sarah = createPlayer("Sarah", "o");
-    let currentPlayer = david;
+// const controlFlow = (() => {
+//     const david = createPlayer("David", "x");
+//     const sarah = createPlayer("Sarah", "o");
+//     let currentPlayer = david;
 
-    const game = gameBoard();
-    console.log(game.board);
+//     // const game = gameBoard();
+//     console.log(game.board);
 
-    for (let i = 0; i < 9; i++) {
-        console.log(currentPlayer);
-        let pos1 = prompt("What is the 1st pos?");
-        let pos2 = prompt("What is the 2nd pos?");
-        game.addMarker(pos1, pos2, currentPlayer.marker);
-        game.checkWin(currentPlayer);
-        let gameOver = game.checkWin();
-        if (gameOver == true) {
-            console.log(`${currentPlayer.name} wins!`);
-            break;
-        }
-        currentPlayer = game.changePlayer(david, sarah, currentPlayer);
-    }
+//     for (let i = 0; i < 9; i++) {
+//         console.log(currentPlayer);
+//         let pos1 = prompt("What is the 1st pos?");
+//         let pos2 = prompt("What is the 2nd pos?");
+//         game.addMarker(pos1, pos2, currentPlayer.marker);
+//         game.checkWin(currentPlayer);
+//         let gameOver = game.checkWin();
+//         if (gameOver == true) {
+//             console.log(`${currentPlayer.name} wins!`);
+//             break;
+//         }
+//         currentPlayer = game.changePlayer(david, sarah, currentPlayer);
+//     }
+// })();
+
+const displayLogic = (() => {
+    const holder = document.querySelector(".holder");
+
+    game.board.forEach((items) => {
+        const div = document.createElement("div");
+        div.classList.add("container");
+        items.forEach((item) => {
+            const square = document.createElement("div")
+            square.classList.add("square");
+            square.textContent = item;
+            div.appendChild(square);
+        })
+
+        holder.appendChild(div);
+    });
 })();
