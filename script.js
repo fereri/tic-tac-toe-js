@@ -16,15 +16,30 @@ function gameBoard() {
         board[array1][array2] = marker;
     }
 
-    function checkWin(player) {
-        if (board[0][0] + board[0][1] + board[0][2] === "xxx") {
-            console.log(`${player.name} wins!`)
+    function checkWin() {
+        //1st row
+        if (board[0][0] + board[0][1] + board[0][2] === "xxx" || board[0][0] + board[0][1] + board[0][2] === "ooo") {
             return gameEnd = true;
-        } else if (board[1][0] + board[1][1] + board[1][2] == "xxx") {
-            console.log(`${player.name} wins!`)
+        //2nd row
+        } else if (board[1][0] + board[1][1] + board[1][2] == "xxx" || board[1][0] + board[1][1] + board[1][2] == "ooo") {
             return gameEnd = true;
-        } else if (board[2][0] + board[2][1] + board[2][2] == "xxx") {
-            console.log(`${player.name} wins!`)
+        //3rd row
+        } else if (board[2][0] + board[2][1] + board[2][2] == "xxx" || board[2][0] + board[2][1] + board[2][2] == "ooo") {
+            return gameEnd = true;
+        //1st column
+        } else if (board[0][0] + board[1][0] + board[2][0] == "xxx" || board[0][0] + board[1][0] + board[2][0] == "ooo") {
+            return gameEnd = true;
+        //2nd column
+        } else if (board[0][1] + board[1][1] + board[2][1] == "xxx" || board[0][1] + board[1][1] + board[2][1] == "ooo") {
+            return gameEnd = true;
+        //3rd column
+        } else if (board[0][2] + board[1][2] + board[2][2] == "xxx" || board[0][2] + board[1][2] + board[2][2] == "ooo") {
+            return gameEnd = true;
+        //top left to bottom right
+        }  else if (board[0][0] + board[1][1] + board[2][2] == "xxx" || board[0][0] + board[1][1] + board[2][2] == "ooo") {
+            return gameEnd = true;
+        //top right to bottom left
+        }  else if (board[0][2] + board[1][1] + board[2][0] == "xxx" || board[0][2] + board[1][1] + board[2][0] == "ooo") {
             return gameEnd = true;
         }
     }
@@ -53,12 +68,17 @@ const controlFlow = (() => {
     const game = gameBoard();
     console.log(game.board);
 
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 9; i++) {
         console.log(currentPlayer);
         let pos1 = prompt("What is the 1st pos?");
         let pos2 = prompt("What is the 2nd pos?");
         game.addMarker(pos1, pos2, currentPlayer.marker);
         game.checkWin(currentPlayer);
+        let gameOver = game.checkWin();
+        if (gameOver == true) {
+            console.log(`${currentPlayer.name} wins!`);
+            break;
+        }
         currentPlayer = game.changePlayer(david, sarah, currentPlayer);
     }
 })();
